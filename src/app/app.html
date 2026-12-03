@@ -1,35 +1,88 @@
-
 <div class="shell">
   <header class="topbar">
     <div>
       <p class="eyebrow">Angular 20 · Signals + RxJS · Portfolio demo</p>
       <h1>Real-time Energy Dashboard</h1>
-      <p class="sub">A live operations view for a facility — consumption, solar generation and grid import, streaming in real time.</p>
+      <p class="sub">
+        A live operations view for a facility — consumption, solar generation and grid import,
+        streaming in real time.
+      </p>
     </div>
     <div class="actions">
-      <span class="badge" [class.paused]="!stream.running()">{{ stream.running() ? '● Live — simulated data' : 'Paused' }}</span>
-      <button type="button" (click)="stream.toggle()">{{ stream.running() ? 'Pause stream' : 'Resume stream' }}</button>
+      <span class="badge" [class.paused]="!stream.running()">{{
+        stream.running() ? '● Live — simulated data' : 'Paused'
+      }}</span>
+      <button type="button" (click)="stream.toggle()">
+        {{ stream.running() ? 'Pause stream' : 'Resume stream' }}
+      </button>
     </div>
   </header>
 
   <section class="kpis">
-    <app-kpi-card label="Consumption now" [value]="stream.latest().consumption" unit="kW" [hint]="'Peak ' + stream.peak() + ' kW · Avg ' + stream.avgConsumption().toFixed(0) + ' kW'" />
-    <app-kpi-card label="Solar generation" [value]="stream.latest().solar" unit="kW" [hint]="stream.solarShare() + '% of current demand'" />
-    <app-kpi-card label="Grid import" [value]="stream.latest().grid" unit="kW" hint="Drawn from the grid after solar" />
-    <app-kpi-card label="Est. grid cost" [value]="'$' + stream.estCostPerHour()" unit="/ hr" hint="At $0.14 / kWh — illustrative only" />
+    <app-kpi-card
+      label="Consumption now"
+      [value]="stream.latest().consumption"
+      unit="kW"
+      [hint]="'Peak ' + stream.peak() + ' kW · Avg ' + stream.avgConsumption().toFixed(0) + ' kW'"
+    />
+    <app-kpi-card
+      label="Solar generation"
+      [value]="stream.latest().solar"
+      unit="kW"
+      [hint]="stream.solarShare() + '% of current demand'"
+    />
+    <app-kpi-card
+      label="Grid import"
+      [value]="stream.latest().grid"
+      unit="kW"
+      hint="Drawn from the grid after solar"
+    />
+    <app-kpi-card
+      label="Est. grid cost"
+      [value]="'$' + stream.estCostPerHour()"
+      unit="/ hr"
+      hint="At $0.14 / kWh — illustrative only"
+    />
   </section>
 
   <app-live-chart [ticks]="stream.history()" />
 
   <section class="panel">
-    <header><h2>Zones</h2><p>Where the power is going right now</p></header>
+    <header>
+      <h2>Zones</h2>
+      <p>Where the power is going right now</p>
+    </header>
     <table>
-      <thead><tr><th>Zone</th><th>Load</th><th>Share</th><th>Status</th></tr></thead>
+      <thead>
+        <tr>
+          <th>Zone</th>
+          <th>Load</th>
+          <th>Share</th>
+          <th>Status</th>
+        </tr>
+      </thead>
       <tbody>
         @for (z of stream.zones(); track z.name) {
-          <tr><td>{{ z.name }}</td><td><strong>{{ z.kw }} kW</strong></td><td>{{ z.share }}%</td>
-          <td><span class="status" [class.high]="z.status==='high'" [class.low]="z.status==='low'">{{ z.status }}</span></td></tr>
-        } @empty { <tr><td colspan="4">Waiting for first reading…</td></tr> }
+          <tr>
+            <td>{{ z.name }}</td>
+            <td>
+              <strong>{{ z.kw }} kW</strong>
+            </td>
+            <td>{{ z.share }}%</td>
+            <td>
+              <span
+                class="status"
+                [class.high]="z.status === 'high'"
+                [class.low]="z.status === 'low'"
+                >{{ z.status }}</span
+              >
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="4">Waiting for first reading…</td>
+          </tr>
+        }
       </tbody>
     </table>
   </section>
@@ -37,11 +90,25 @@
   <section class="panel about">
     <h2>What this demonstrates</h2>
     <ul>
-      <li><strong>Signals &amp; computed state</strong> — KPIs are derived, not manually synced.</li>
-      <li><strong>RxJS streaming</strong> — an interval feed drives the UI; pause/resume is clean subscription control.</li>
-      <li><strong>Modern Angular</strong> — standalone components, OnPush, new <code>&#64;for</code> control flow, typed inputs.</li>
-      <li><strong>Enterprise layout</strong> — KPI cards, live chart and a zone breakdown, the pattern behind real ops dashboards.</li>
+      <li>
+        <strong>Signals &amp; computed state</strong> — KPIs are derived, not manually synced.
+      </li>
+      <li>
+        <strong>RxJS streaming</strong> — an interval feed drives the UI; pause/resume is clean
+        subscription control.
+      </li>
+      <li>
+        <strong>Modern Angular</strong> — standalone components, OnPush, new
+        <code>&#64;for</code> control flow, typed inputs.
+      </li>
+      <li>
+        <strong>Enterprise layout</strong> — KPI cards, live chart and a zone breakdown, the pattern
+        behind real ops dashboards.
+      </li>
     </ul>
-    <p class="note">All data is simulated in the browser for demonstration. No real facility, employer or client data is used. Built by Mamadou Diop — Senior Frontend Engineer (Angular / TypeScript).</p>
+    <p class="note">
+      All data is simulated in the browser for demonstration. No real facility, employer or client
+      data is used. Built by Mamadou Diop — Senior Frontend Engineer (Angular / TypeScript).
+    </p>
   </section>
 </div>
